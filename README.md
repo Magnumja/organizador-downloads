@@ -67,7 +67,13 @@ flowchart LR
 
 Atenção: na primeira execução, os arquivos que já estão soltos em Downloads também são movidos.
 
-Baixe o repositório (`git clone`, ou "Code" e "Download ZIP"), abra o PowerShell na pasta e rode:
+Com o [Git](https://git-scm.com/download/win) instalado, cole este comando no PowerShell. Ele clona o repositório na pasta atual e instala:
+
+```powershell
+git clone https://github.com/Magnumja/organizador-downloads.git; if ($?) { powershell -ExecutionPolicy Bypass -File .\organizador-downloads\install.ps1 }
+```
+
+Sem Git, use "Code" e "Download ZIP", extraia, abra o PowerShell na pasta e rode:
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File .\install.ps1
