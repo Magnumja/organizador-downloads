@@ -2,7 +2,7 @@
 
 ![PowerShell 5.1](https://img.shields.io/badge/PowerShell-5.1-5391FE)
 ![Windows 11](https://img.shields.io/badge/Windows-11-0078D4)
-![Testes: 9 passando](https://img.shields.io/badge/testes-9%20passando-brightgreen)
+[![Testes](https://github.com/Magnumja/organizador-downloads/actions/workflows/testes.yml/badge.svg)](https://github.com/Magnumja/organizador-downloads/actions/workflows/testes.yml)
 ![Licença MIT](https://img.shields.io/badge/licen%C3%A7a-MIT-lightgrey)
 
 Script em PowerShell que separa a pasta Downloads em subpastas por tipo de arquivo, sozinho e em segundo plano, para quem usa Windows.
@@ -119,6 +119,8 @@ Invoke-Pester .\tests
 ```
 
 São 9 testes, executados no Windows 11 com Windows PowerShell 5.1. Eles usam pastas temporárias. Os testes de instalação criam e removem uma tarefa chamada `OrganizadorDownloads-teste`.
+
+Os testes rodam sozinhos no GitHub Actions, num Windows com Windows PowerShell 5.1, a cada push e pull request ([`.github/workflows/testes.yml`](.github/workflows/testes.yml)). O badge no topo mostra o resultado da última execução.
 
 ## Segurança
 
