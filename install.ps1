@@ -18,7 +18,12 @@ if($Path){ $arguments += ' -Path "{0}"' -f ($Path -replace '\\$','\\') }
 
 $user      = [Security.Principal.WindowsIdentity]::GetCurrent().Name
 $action    = New-ScheduledTaskAction -Execute 'powershell.exe' -Argument $arguments
-$trigger   = New-ScheduledTaskTrigger -AtLogOn -User $user
+# no logon, e a cada 5 min como rede de seguranca: se o processo morrer (logoff, kill, travamento)
+# a tarefa o reinicia sozinha; MultipleInstances IgnoreNew evita duplicar quando ja esta rodando
+$trigger   = @(
+  (New-ScheduledTaskTrigger -AtLogOn -User $user),
+  (New-ScheduledTaskTrigger -Once -At (Get-Date) -RepetitionInterval (New-TimeSpan -Minutes 5) -RepetitionDuration (New-TimeSpan -Days 3650))
+)
 $principal = New-ScheduledTaskPrincipal -UserId $user -LogonType Interactive -RunLevel Limited
 $settings  = New-ScheduledTaskSettingsSet -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries `
   -ExecutionTimeLimit ([TimeSpan]::Zero) -RestartCount 3 -RestartInterval (New-TimeSpan -Minutes 1) `
