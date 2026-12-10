@@ -12,12 +12,21 @@ New-Item -ItemType Directory -Force $InstallDir | Out-Null
 $target = Join-Path $InstallDir 'Organize-Downloads.ps1'
 Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'Organize-Downloads.ps1') -Destination $target -Force
 
-$arguments = '-NoProfile -WindowStyle Hidden -ExecutionPolicy Bypass -File "{0}"' -f $target
+# powershell.exe -WindowStyle Hidden ainda pisca uma janela ao iniciar. Um lancador .vbs (wscript)
+# roda o PowerShell com janela oculta (estilo 0) e espera ele terminar (True), assim a tarefa
+# continua "em execucao" e o IgnoreNew impede instancias duplicadas.
+$launcher = Join-Path $InstallDir 'Organize-Downloads.vbs'
+$psArgs = '-NoProfile -ExecutionPolicy Bypass -File "{0}"' -f $target
 # uma barra final precisa ser dobrada para nao escapar a aspa
-if($Path){ $arguments += ' -Path "{0}"' -f ($Path -replace '\\$','\\') }
+if($Path){ $psArgs += ' -Path "{0}"' -f ($Path -replace '\\$','\\') }
+$vbsCmd = 'powershell.exe ' + $psArgs.Replace('"','""')
+Set-Content -LiteralPath $launcher -Encoding Unicode -Value @(
+  'CreateObject("WScript.Shell").Run "' + $vbsCmd + '", 0, True'
+)
+$arguments = '//B //Nologo "{0}"' -f $launcher
 
 $user      = [Security.Principal.WindowsIdentity]::GetCurrent().Name
-$action    = New-ScheduledTaskAction -Execute 'powershell.exe' -Argument $arguments
+$action    = New-ScheduledTaskAction -Execute 'wscript.exe' -Argument $arguments
 # no logon, e a cada 5 min como rede de seguranca: se o processo morrer (logoff, kill, travamento)
 # a tarefa o reinicia sozinha; MultipleInstances IgnoreNew evita duplicar quando ja esta rodando
 $trigger   = @(

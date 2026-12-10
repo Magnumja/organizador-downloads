@@ -11,7 +11,7 @@ if(Get-ScheduledTask -TaskName $TaskName -ErrorAction SilentlyContinue){
 }
 
 # apaga so o que o instalador criou
-foreach($name in 'Organize-Downloads.ps1','organizer.log'){
+foreach($name in 'Organize-Downloads.ps1','Organize-Downloads.vbs','organizer.log'){
   $file = Join-Path $InstallDir $name
   if(Test-Path -LiteralPath $file){ Remove-Item -LiteralPath $file -Force }
 }

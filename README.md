@@ -81,7 +81,7 @@ powershell -ExecutionPolicy Bypass -File .\install.ps1
 
 O instalador copia o script para `%LOCALAPPDATA%\OrganizadorDownloads`, cria a tarefa agendada "Organizar Downloads" e a inicia. Não precisa de administrador.
 
-A tarefa roda sem janela e é verificada a cada 5 minutos: se o processo for encerrado, ela o reinicia sozinha. Para iniciar manualmente:
+A tarefa roda totalmente oculta (lançador `wscript`, sem piscar janela do PowerShell) e é verificada a cada 5 minutos: se o processo for encerrado, ela o reinicia sozinha. Para iniciar manualmente:
 
 ```powershell
 Start-ScheduledTask -TaskName 'Organizar Downloads'
