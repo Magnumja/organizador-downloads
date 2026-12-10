@@ -24,7 +24,10 @@ $ext2dir = @{}
 foreach($k in $map.Keys){ foreach($e in $map[$k]){ $ext2dir[$e] = $k } }
 $partial = 'crdownload','part','tmp','opdownload','download','partial'
 
-function Write-Log($m){ Add-Content -LiteralPath $LogPath -Value ("{0:yyyy-MM-dd HH:mm:ss}  {1}" -f (Get-Date),$m) }
+# uma falha ao gravar o registro (ex.: arquivo travado) nao pode parar o organizador
+function Write-Log($m){
+  try { Add-Content -LiteralPath $LogPath -Value ("{0:yyyy-MM-dd HH:mm:ss}  {1}" -f (Get-Date),$m) -ErrorAction Stop } catch {}
+}
 
 function Test-Unlocked($file){
   try { $s=[IO.File]::Open($file,'Open','Read','None'); $s.Close(); $true } catch { $false }
